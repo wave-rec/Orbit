@@ -154,7 +154,7 @@ CREATE INDEX idx_ai_jobs_source_event ON orbit.ai_inference_jobs(source_event_lo
 -- ---------------------------------------------
 
 -- 시연용 기기 데이터
-INSERT INTO devices (serial_no, model_name, firmware_version) VALUES ('A304-DEV-0001', 'OrbitCare-V1', 'v1.0');
+INSERT INTO devices (serial_no, model_name, firmware_version) VALUES ('ORBIT-DEV-0001', 'OrbitCare-V1', 'v1.0');
 
 DO $$
 DECLARE

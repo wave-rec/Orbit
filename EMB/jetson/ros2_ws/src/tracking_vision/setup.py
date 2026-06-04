@@ -18,8 +18,8 @@ setup(
     ],
     install_requires=['setuptools'],
     zip_safe=False,
-    maintainer='a304',
-    maintainer_email='a304@todo.todo',
+    maintainer='orbit',
+    maintainer_email='orbit@example.com',
     description='TODO: Package description',
     license='TODO: License declaration',
     extras_require={

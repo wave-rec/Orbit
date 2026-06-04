@@ -21,7 +21,7 @@
 
 ---
 
-# 1. Gitlab 소스 clone 이후 빌드 및 배포할 수 있도록 정리한 문서
+# 1. 저장소 clone 이후 빌드 및 배포할 수 있도록 정리한 문서
 
 ## 1-1) 사용한 제품/설정/버전 정보(기재 템플릿)
 
@@ -82,7 +82,7 @@
 ### `.env` 예시(EC2 MQTT 브로커 사용)
 
 ```dotenv
-DEVICE_ID=<device_id> # 테스트 환경에서는 'A304-DEV-0001' 고정
+DEVICE_ID=<device_id> # 테스트 환경에서는 'ORBIT-DEV-0001' 고정
 
 MQTT_HOST=<EC2_PUBLIC_IP_OR_DOMAIN>
 MQTT_PORT=1883
@@ -106,8 +106,8 @@ MQTT_RESPONSE_TOPIC_TEMPLATE=orbit/{device_id}/conversation
     - `credentials_path: "jetson/ros2_ws/src/kids_google_tts_ros/config/tts.json"`
 - **device_id 정책**
   - 기기마다 `device_id`는 달라질 수 있습니다.
-  - **테스트 환경에서는 고정값 사용이 맞습니다.** (예: `A304-DEV-0001`)
-  - `kids_ws_ros/config/jetson_mqtt_bridge.yaml`는 기본값이 `A304-DEV-0001`로 설정되어 있습니다.
+  - **테스트 환경에서는 고정값 사용이 맞습니다.** (예: `ORBIT-DEV-0001`)
+  - `kids_ws_ros/config/jetson_mqtt_bridge.yaml`는 기본값이 `ORBIT-DEV-0001`로 설정되어 있습니다.
   - `kids_ws_ros/config/jetson_mqtt_response.yaml`의 `device_id`도 **테스트에서는 동일한 고정값으로 맞추는 것을 권장**합니다.
 
 ## 1-4) Jetson에서 실행 절차(권장 시나리오)

@@ -1,1 +1,8 @@
 .env
+.env.*
+!.env.example
+
+# Python virtual environments
+**/myenv/
+**/.venv/
+**/venv/

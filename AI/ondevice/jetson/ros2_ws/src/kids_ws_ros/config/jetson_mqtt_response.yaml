@@ -1,6 +1,6 @@
 jetson_mqtt_response_node:
   ros__parameters:
-    env_file: /home/a304/ros2_ws/.env
+    env_file: /home/orbit/ros2_ws/.env
 
     device_id: ""
 

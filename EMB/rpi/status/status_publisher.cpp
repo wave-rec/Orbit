@@ -8,6 +8,7 @@
 #include <ctime>                    // UTC 시간 획득
 #include <sstream>
 #include <iostream>
+#include <cstdlib>
 
 // 서버 로그 정렬용 UTC 타임스탬프 : ISO8601 포맷 -> BE,App에서 바로 파싱 가능
 static std::string utcNowISO8601() {
@@ -17,6 +18,11 @@ static std::string utcNowISO8601() {
     char buf[64];
     std::strftime(buf, sizeof(buf), "%Y-%m-%dT%H:%M:%SZ", gmt);
     return std::string(buf);
+}
+
+static std::string deviceIdFromEnv() {
+    const char* v = std::getenv("DEVICE_ID");
+    return (v && *v) ? std::string(v) : std::string("ORBIT-DEV-0001");
 }
 
 // MQTT 클라이언트 생성 & 연결
@@ -103,7 +109,7 @@ void StatusPublisher::sendJson(const Json::Value& root, int qos) {
     std::string payload = Json::writeString(writer, root);
 
     // 2. MQTT publish
-    // - orbit/A304-DEV-0001/status/heartbeat 토픽으로 전송
+    // - orbit/<device_id>/status/heartbeat 토픽으로 전송
     // - QoS 0 → heartbeat 특성상 손실 허용
     mosquitto_publish((mosquitto*)mosq_, nullptr,
         topic_.c_str(), payload.size(), payload.c_str(), qos, false);
@@ -118,7 +124,7 @@ void StatusPublisher::publishHeartbeat(const std::string& drive_state,
 
     // 1. JSON 구성
     Json::Value root;
-    root["device_id"]      = "A304-DEV-0001";
+    root["device_id"]      = deviceIdFromEnv();
     root["drive_state"]    = drive_state;
     root["stm_state"]      = stm_state;         // NORMAL / EMERGENCY
     root["stm_event"]      = stm_event;         // NONE / BUMP
@@ -136,7 +142,7 @@ void StatusPublisher::publishEvent(const std::string& drive_state,
 
     // 1. JSON 구성
     Json::Value root;
-    root["device_id"]      = "A304-DEV-0001";
+    root["device_id"]      = deviceIdFromEnv();
     root["drive_state"]    = drive_state;
     root["stm_state"]      = stm_state;         // NORMAL / EMERGENCY
     root["stm_event"]      = stm_event;         // NONE / BUMP

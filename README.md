@@ -5,15 +5,15 @@
 
 >자율주행 로봇이 아이를 따라다니며 교감하고, 아이의 하루를 분석하여 부모에게 '성장 리포트'를 전달하는 홈 AIoT 서비스입니다.
 
-## 🏢 팀 소개
+## 🏢 팀 구성
 
-| 역할 | 담당자 |
+| 역할 | 담당 |
 |----|----|
-| HW | 김병우(팀장), 장유진 |
-| AI | 권대일, 장유진 |
-| FE | 안수연, 문현아 |
-| BE | 윤정아, 문현아 |
-| Infra | 윤정아 |
+| HW | 하드웨어 · 임베디드 |
+| AI | 비전 · 음성 · LLM |
+| FE | 모바일 앱 |
+| BE | API · 인프라 |
+| Infra | 배포 · 운영 |
 
 ---
 
@@ -25,15 +25,6 @@
 - 📄 [EMB 코드 컨벤션](./docs/convention/EMB_CONVENTION.md)
 - 📄 [BE / AI Python 코드 컨벤션](./docs/convention/BE_AI_PYTHON_CONVENTION.md)
 - 📄 [Frontend 코드 컨벤션](./docs/convention/FE_CONVENTION.md)
-
-## ⚙️ 개발 산출물
-
-- 📄 [기능 목록](./docs/deliverables/기능목록_A304.pdf)
-- 📄 [ERD](./docs/deliverables/ERD_A304.png)
-- 📄 [와이어 프레임](./docs/deliverables/와이어%20프레임_A304.zip)
-- 📄 [화면정의서](./docs/deliverables/화면정의서_A304.pdf)
-- 📄 [시퀀스 다이어그램](./docs/deliverables/시퀀스%20다이어그램_A304.zip)
-
 
 ---
 
@@ -67,7 +58,7 @@ Orbit은 이 문제를 해결하기 위해 탄생했습니다.
 ### 📝 아이의 하루 요약 리포트 (Daily Growth Report)
 - 감정/행동 분석: 하루 동안 아이가 느꼈던 주요 감정(즐거움, 호기심, 짜증 등)과 활동 내용을 타임라인별로 분석합니다.
 
-- 자동 육아 일기: "오늘 지우는 '중력'이라는 단어를 배웠어요."와 같이 아이의 발달 사항과 특이점을 요약하여 부모에게 리포트 형태로 전송합니다.
+- 자동 육아 일기: 아이의 발달 사항과 특이점을 요약하여 부모에게 리포트 형태로 전송합니다.
 
 ---
 
@@ -149,4 +140,17 @@ Orbit은 Vision AI와 Generative AI를 결합하여 아이를 이해합니다.
 - Jenkins
 - Nginx
 
+---
 
+## 환경 변수 (공개 배포용)
+
+민감 정보는 코드에 넣지 않고 `.env`로 관리합니다. 각 모듈의 `.env.example`을 참고하세요.
+
+| 변수 | 설명 |
+|------|------|
+| `MQTT_HOST` | MQTT 브로커 호스트 |
+| `MQTT_PORT` | MQTT 포트 (기본 1883) |
+| `MQTT_USER` / `MQTT_PASSWORD` | MQTT 인증 (선택) |
+| `DEVICE_ID` | 기기 ID (기본 `ORBIT-DEV-0001`) |
+| `GOOGLE_API_KEY` / `GMS_API_KEY` | Gemini API 키 |
+| `EXPO_PUBLIC_API_BASE_URL` | 모바일 앱 API 베이스 URL |

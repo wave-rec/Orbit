@@ -4,7 +4,7 @@
   <name>sensor_fusion</name>
   <version>0.0.0</version>
   <description>TODO: Package description</description>
-  <maintainer email="jyujin3388@naver.com">a304</maintainer>
+  <maintainer email="orbit@example.com">orbit</maintainer>
   <license>TODO: License declaration</license>
 
   <depend>rclpy</depend>

@@ -4,7 +4,7 @@
   <name>kids_google_tts_ros</name>
   <version>0.0.1</version>
   <description>Google Cloud TTS playback ROS2 node for Jetson.</description>
-  <maintainer email="a304@todo.todo">a304</maintainer>
+  <maintainer email="orbit@example.com">orbit</maintainer>
   <license>Proprietary</license>
 
   <buildtool_depend>ament_python</buildtool_depend>

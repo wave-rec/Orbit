@@ -4,7 +4,7 @@
   <name>kids_stt_ros</name>
   <version>0.0.1</version>
   <description>Jetson STT ROS2 nodes (faster-whisper).</description>
-  <maintainer email="a304@todo.todo">a304</maintainer>
+  <maintainer email="orbit@example.com">orbit</maintainer>
   <license>Proprietary</license>
 
   <buildtool_depend>ament_python</buildtool_depend>

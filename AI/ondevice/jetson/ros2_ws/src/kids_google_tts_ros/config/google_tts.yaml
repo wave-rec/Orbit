@@ -13,7 +13,7 @@ google_tts_node:
 
     enable_ssml: false
 
-    credentials_path: "/home/a304/ros2_ws/src/kids_google_tts_ros/config/tts.json"
+    credentials_path: "/home/orbit/ros2_ws/src/kids_google_tts_ros/config/tts.json"
 
     max_queue: 10
 

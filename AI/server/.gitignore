@@ -187,6 +187,7 @@ config.yaml
 vendor/
 daily.md
 history.md
+history/chat_history.json
 multi.md
 image_captioning.md
 image_describe_api_test.py

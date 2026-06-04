@@ -7,6 +7,8 @@
 #include <unistd.h>
 #include <chrono>       // steady_clock
 #include <algorithm>
+#include <cstdlib>
+#include <string>
 
 #include "comm/stm_uart.hpp"                // STM과 UART 통신을 담당하는 "추상화 클래스"
 #include "planner/target_speed_planner.hpp"
@@ -20,20 +22,36 @@
 
 using Clock = std::chrono::steady_clock;
 
-// MQTT 환경 정보
-const std::string HOST = "i14a304.p.ssafy.io";
-const int PORT         = 8000;
-const std::string USER = "a304";
-const std::string PWD  = "a304";
+static std::string env_or(const char* key, const char* fallback) {
+    const char* v = std::getenv(key);
+    return (v && *v) ? std::string(v) : std::string(fallback);
+}
+
+static int env_port_or(const char* key, int fallback) {
+    const char* v = std::getenv(key);
+    if (!v || !*v) return fallback;
+    try {
+        return std::stoi(v);
+    } catch (...) {
+        return fallback;
+    }
+}
 
 // MQTT 토픽 정보
-const std::string SENSORTOPIC = "rpi/fusion/target";                    // 수신 : 센서 토픽
-const std::string STATUSTOPIC = "orbit/A304-DEV-0001/status/heartbeat"; // 송신 : RPi 상태 토픽
+const std::string SENSORTOPIC = "rpi/fusion/target"; // 수신 : 센서 토픽
 
 // Emergency 해제의 단발성 트리거 상태 변수
 static bool release_latched = false;
 
 int main() {
+    const std::string host = env_or("MQTT_HOST", "localhost");
+    const int port = env_port_or("MQTT_PORT", 1883);
+    const std::string user = env_or("MQTT_USER", "");
+    const std::string pwd = env_or("MQTT_PASSWORD", "");
+    const std::string device_id = env_or("DEVICE_ID", "ORBIT-DEV-0001");
+    const std::string status_topic =
+        "orbit/" + device_id + "/status/heartbeat";
+
     StmUart stm("/dev/ttyAMA2", 115200);    // UART 객체 생성
     if (!stm.isOpen()) {
         std::cerr << "STM UART not opened\n";
@@ -41,10 +59,10 @@ int main() {
     }
 
     // SensorMQTT 객체 생성
-    SensorMQTT mqtt_sensor(HOST, PORT, SENSORTOPIC, USER, PWD);
+    SensorMQTT mqtt_sensor(host, port, SENSORTOPIC, user, pwd);
 
     // StatusPubMQTT 객체 생성
-    StatusPublisher status_pub(HOST, PORT, STATUSTOPIC, USER, PWD);
+    StatusPublisher status_pub(host, port, status_topic, user, pwd);
 
     TargetSpeedPlanner speed_planner;   // 구동
     TargetSteerPlanner steer_planner;   // 조향

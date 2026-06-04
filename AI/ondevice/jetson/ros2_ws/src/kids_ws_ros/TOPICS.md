@@ -57,7 +57,7 @@ status 값:
 
 ```json
 {
-  "device_id": "A304-DEV-0001",
+  "device_id": "ORBIT-DEV-0001",
   "timestamp": "2026-02-05T08:54:03.359611Z",
   "data": {
     "text": "날씨 알려줄래?"

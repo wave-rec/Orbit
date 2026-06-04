@@ -16,8 +16,8 @@ setup(
     ],
     install_requires=['setuptools'],
     zip_safe=True,
-    maintainer='a304',
-    maintainer_email='jyujin3388@naver.com',
+    maintainer='orbit',
+    maintainer_email='orbit@example.com',
     description='TODO: Package description',
     license='TODO: License declaration',
     extras_require={

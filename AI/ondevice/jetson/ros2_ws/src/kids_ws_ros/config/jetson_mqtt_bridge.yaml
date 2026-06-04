@@ -1,8 +1,8 @@
 jetson_mqtt_bridge_node:
   ros__parameters:
-    env_file: /home/a304/ros2_ws/.env
+    env_file: /home/orbit/ros2_ws/.env
     in_topic: /dialog/user_text
-    device_id: A304-DEV-0001
+    device_id: ORBIT-DEV-0001
 
     mqtt_host: 127.0.0.1
     mqtt_port: 1883

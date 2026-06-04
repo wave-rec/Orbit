@@ -64,7 +64,7 @@ refactor(user): 마이페이지 로직 최적화
 - `release`: 통합 테스트
 - `develop`: 개발 통합
 - `feature`: 기능 개발
-> ❗ **모든 merge는 GitLab UI에서 수행**
+> ❗ **모든 merge는 호스팅 UI(GitHub/GitLab 등)에서 수행**
 
 ---
 
@@ -77,9 +77,9 @@ type/feature-name/issue-key
 
 **작성 예시**
 
-- `feature/login/S14P11A302-28`
-- `fix/header-icon/S14P11A302-28`
-- `refactor/api-call/S14P11A302-28`
+- `feature/login/ORBIT-28`
+- `fix/header-icon/ORBIT-28`
+- `refactor/api-call/ORBIT-28`
 
 ---
 
@@ -154,7 +154,7 @@ type/feature-name/issue-key
 **브랜치 생성 GIT 명령어 예시**
 
 ```bash
-git checkout -b feature/signup-api/S14P11A304-28
+git checkout -b feature/signup-api/ORBIT-28
 ```
 
 ---

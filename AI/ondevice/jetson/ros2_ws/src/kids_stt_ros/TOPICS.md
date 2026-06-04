@@ -14,7 +14,7 @@
 ```json
 {
   "request_id": "f4620202-c199-4a5f-a253-e6e4fe51a604",
-  "device_id": "A304-DEV-0001",
+  "device_id": "ORBIT-DEV-0001",
   "text": "날씨 알려줄래?"
 }
 ```

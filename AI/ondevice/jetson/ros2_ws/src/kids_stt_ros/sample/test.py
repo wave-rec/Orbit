@@ -2,7 +2,7 @@ from faster_whisper import WhisperModel
 import base64
 # 1. 8GB 환경 최적화 설정
 # small 모델을 써도 2~3GB 정도만 차지하므로 ROS2와 공존 가능합니다.
-model_size = "/home/a304/ros2_ws/src/kids_stt_ros/models/whisper-base-komixv2-bin" 
+model_size = "/home/orbit/ros2_ws/src/kids_stt_ros/models/whisper-base-komixv2-bin" 
 device = "cuda" 
 compute_type = "int8" # 8GB라도 int8이 속도 면에서 유리합니다 (float16보다 약 2배 빠름)
 

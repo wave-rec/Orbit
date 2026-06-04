@@ -4,7 +4,7 @@ jetson_stt_node:
     listening_topic: /dialog/is_listening
     session_start_topic: /dialog/session_start
     session_end_topic: /dialog/session_end
-    device_id: A304-DEV-0001
+    device_id: ORBIT-DEV-0001
 
     # Faster-Whisper
     model_path: ""
@@ -23,8 +23,8 @@ jetson_stt_node:
     mic_rate: 16000
     mic_chunk: 1280
 
-    wakeword_models: ["/home/a304/ros2_ws/src/kids_stt_ros/models/open_wake_word/orbit.onnx", "/home/a304/ros2_ws/src/kids_stt_ros/models/open_wake_word/Ole_bit.onnx", "/home/a304/ros2_ws/src/kids_stt_ros/models/open_wake_word/oar_bit.onnx", "/home/a304/ros2_ws/src/kids_stt_ros/models/open_wake_word/or_bee.onnx"]
-    wakeword_model_paths: ["/home/a304/ros2_ws/src/kids_stt_ros/models/open_wake_word"]
+    wakeword_models: ["/home/orbit/ros2_ws/src/kids_stt_ros/models/open_wake_word/orbit.onnx", "/home/orbit/ros2_ws/src/kids_stt_ros/models/open_wake_word/Ole_bit.onnx", "/home/orbit/ros2_ws/src/kids_stt_ros/models/open_wake_word/oar_bit.onnx", "/home/orbit/ros2_ws/src/kids_stt_ros/models/open_wake_word/or_bee.onnx"]
+    wakeword_model_paths: ["/home/orbit/ros2_ws/src/kids_stt_ros/models/open_wake_word"]
 
     wakeword_framework: "onnx"
     wakeword_threshold: 0.3
@@ -42,8 +42,8 @@ jetson_stt_node:
 
     # WAV prompts
     enable_wav_prompts: true
-    wakeword_prompt_wav: "/home/a304/ros2_ws/src/kids_stt_ros/sample/start.wav"
-    end_prompt_wav: "/home/a304/ros2_ws/src/kids_stt_ros/sample/end.wav"
+    wakeword_prompt_wav: "/home/orbit/ros2_ws/src/kids_stt_ros/sample/start.wav"
+    end_prompt_wav: "/home/orbit/ros2_ws/src/kids_stt_ros/sample/end.wav"
     wakeword_prompt_suppress_sec: 1.8
     min_text_len: 2
     min_avg_logprob: -0.95

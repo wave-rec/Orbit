@@ -1,0 +1,23 @@
+# Environment & secrets
+.env
+.env.*
+!.env.example
+
+# Python virtual environments
+**/myenv/
+**/.venv/
+**/venv/
+
+# Runtime / local
+**/history/chat_history.json
+npm/data/
+npm/letsencrypt/
+
+# OS / IDE
+.DS_Store
+Thumbs.db
+.vscode/
+.idea/
+
+# Internal deployment artifacts (not for public distribution)
+exec/

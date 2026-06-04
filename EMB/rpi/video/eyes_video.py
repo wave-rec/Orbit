@@ -1,17 +1,18 @@
+import os
 import paho.mqtt.client as mqtt
 from paho.mqtt.enums import CallbackAPIVersion
 import vlc
 import json
 import sys
 import time
-import threading # 상태 감시를 위한 쓰레드 추가
+import threading  # 상태 감시를 위한 쓰레드 추가
 
-# 1. 설정 정보
-MQTT_HOST = "i14a304.p.ssafy.io"
-MQTT_PORT = 8000
-MQTT_USER = "a304"
-MQTT_PW = "a304"
-MQTT_TOPIC = "/dialog/conversation_status"
+# 1. 설정 정보 (환경 변수, .env.example 참고)
+MQTT_HOST = os.getenv("MQTT_HOST", "localhost")
+MQTT_PORT = int(os.getenv("MQTT_PORT", "1883"))
+MQTT_USER = os.getenv("MQTT_USER", "")
+MQTT_PW = os.getenv("MQTT_PASSWORD", "")
+MQTT_TOPIC = os.getenv("MQTT_CONVERSATION_TOPIC", "/dialog/conversation_status")
 
 VIDEO_FILES = {
     "intro": "/home/pi/video/init.mov",
@@ -28,25 +29,6 @@ def play_logic(video_key, is_loop=False):
     """영상을 재생하는 핵심 함수"""
     try:
         if video_key in VIDEO_FILES:
-            # player.set_pause(1) # 잠시 일시정지
-            
-            # media = instance.media_new(VIDEO_FILES[video_key])
-            # if is_loop:
-            #     media.add_option('input-repeat=65535')
-            # else:
-            #     media.add_option('input-repeat=0')
-            
-            # # 2. 미디어 교체
-            # player.set_media(media)
-            # player.play()
-            
-            # # 3. 전체화면을 '즉시' 재호출 (터미널이 보일 틈을 주지 않음)
-            # player.set_fullscreen(True) 
-            
-            # # 4. 재생이 안정화될 때까지 짧게 대기하며 전체화면 고정
-            # time.sleep(0.1)
-            # player.set_fullscreen(True)
-
             player.set_pause(1) 
             time.sleep(0.08) # 친구가 정한 골든 타임!
 
@@ -101,7 +83,8 @@ def on_connect(client, userdata, flags, rc, properties=None):
         client.subscribe(MQTT_TOPIC)
 
 client = mqtt.Client(CallbackAPIVersion.VERSION2)
-client.username_pw_set(MQTT_USER, MQTT_PW)
+if MQTT_USER:
+    client.username_pw_set(MQTT_USER, MQTT_PW)
 client.on_connect = on_connect
 client.on_message = on_message
 

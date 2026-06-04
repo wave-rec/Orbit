@@ -40,7 +40,7 @@ class CaptureNode(Node):
         else:
             self.get_logger().error("❌ .env 파일을 찾을 수 없습니다!")
 
-        self.device_id = "A304-DEV-0001"
+        self.device_id = "ORBIT-DEV-0001"
 
         # S3
         self.s3_client = boto3.client('s3')
